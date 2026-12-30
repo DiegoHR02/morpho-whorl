@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "If you use this software or dataset, please cite it as below."
+title: "morpho-whorl: Coupled Fortran 2023 + OpenMP engine for floral organogenesis, 3D morphoelastic petal buckling, and steric-elastic whorl canalization"
+type: software
+authors:
+  - family-names: "Herrera Rivera"
+    given-names: "Diego"
+    affiliation: "Facultad de Medicina, Universidad Autónoma de Yucatán, Mérida, México"
+    orcid: "https://orcid.org/0009-0007-3647-2471"
+repository-code: "https://github.com/DiegoHR02/morpho-whorl"
+license: MIT
+version: "1.0.0"
+date-released: "2026-12-29"
