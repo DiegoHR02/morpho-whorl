@@ -1,0 +1,28 @@
+! ==============================================================================
+! Sensitivity S1B: Heterochrony tau_g in [0.4, 5.0] x R0/(V*tau) in [1, 12]
+!   alpha = 2.0, couple_ini = .false. (post-initiation contact only)
+! ==============================================================================
+&phyllo_nml
+  R0 = 20.0, V_tau = 6.0, lambda_ini = 10.0, lambda_g = 10.0, alpha = 2.0
+  max_primordia = 12, angle_samples = 720, sym_break_eps = 1.0e-10
+/
+&shell_nml
+  a0 = 60.0, b0 = 20.0, t0 = 2.0, nu = 0.3
+  kappa_x0_bar = 0.80, kappa_y0_bar = 1.00, psi0 = 0.20
+  r_core = 8.0, tau_g = 1.5, phi0 = 0.30, beta_g_max = 0.20, n_axial = 4
+/
+&contact_nml
+  k_contact = 0.0, gamma_exp = 3.0, couple_ini = .false.
+/
+&integ_nml
+  mode = 'rk4', steps_per_plasto = 80, mu_r = 1.0, mu_theta = 1.0
+/
+&sweep_nml
+  sweep_type  = 'heterochrony'
+  out_prefix  = 'data/sens_heterochrony_post'
+  n_ratio     = 61, ratio_min = 1.0, ratio_max = 12.0, log_ratio = .true., vary_r0 = .false.
+  n_y         = 24, y_min = 0.4, y_max = 5.0
+  n_slices    = 4
+  slice_kc    = 50.0, 200.0, 50.0, 200.0
+  slice_param =  0.2,   0.2,  2.5,   2.5
+/

@@ -1,0 +1,46 @@
+! ==============================================================================
+! Baseline configuration: Exact Kitazawa & Fujimoto (2015) pentamerous limit
+! (k_contact = 0.0, couple_ini = .false., alpha = 2.0, R0/(V*tau) = 3.333)
+! ==============================================================================
+&phyllo_nml
+  R0            = 20.0
+  V_tau         = 6.0
+  lambda_ini    = 10.0
+  lambda_g      = 10.0
+  alpha         = 2.0
+  max_primordia = 12
+  angle_samples = 720
+  sym_break_eps = 1.0e-10
+/
+
+&shell_nml
+  a0           = 3.0
+  b0           = 1.0
+  t0           = 0.1
+  nu           = 0.3
+  kappa_x0_bar = 0.55
+  kappa_y0_bar = 1.0
+  psi0         = 0.35
+  r_core       = 0.25
+  tau_g        = 3.0
+  beta_g_max   = 1.55
+  n_axial      = 4
+/
+
+&contact_nml
+  k_contact  = 0.0
+  gamma_exp  = 3.0
+  couple_ini = .false.
+/
+
+&integ_nml
+  mode             = 'rk4'
+  steps_per_plasto = 100
+  mu_r             = 1.0
+  mu_theta         = 1.0
+  beta_mc          = 1.0e4
+  sigma_r          = 0.05
+  sigma_theta      = 0.05
+  rng_seed         = 20260315
+  deterministic_mc = .false.
+/

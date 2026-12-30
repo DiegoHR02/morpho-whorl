@@ -1,0 +1,30 @@
+! ==============================================================================
+! High-Resolution Flagship Map H2: Elastic FvK (R0/(V*tau), beta_g_max) on 121 x 61
+!   couple_ini = .true.
+!   Slices 1-2: alpha = 0.0 at k_c = 50, 200
+!   Slices 3-4: alpha = 2.0 at k_c = 50, 200
+! ==============================================================================
+&phyllo_nml
+  R0 = 20.0, V_tau = 6.0, lambda_ini = 10.0, lambda_g = 10.0, alpha = 0.0
+  max_primordia = 12, angle_samples = 720, sym_break_eps = 1.0e-10
+/
+&shell_nml
+  a0 = 60.0, b0 = 20.0, t0 = 2.0, nu = 0.3
+  kappa_x0_bar = 0.80, kappa_y0_bar = 1.00, psi0 = 0.20
+  r_core = 8.0, tau_g = 1.5, phi0 = 0.30, beta_g_max = 0.0, n_axial = 4
+/
+&contact_nml
+  k_contact = 0.0, gamma_exp = 3.0, couple_ini = .true.
+/
+&integ_nml
+  mode = 'rk4', steps_per_plasto = 80, mu_r = 1.0, mu_theta = 1.0
+/
+&sweep_nml
+  sweep_type  = 'elastic_fvk'
+  out_prefix  = 'data/hires_fvk_cpl'
+  n_ratio     = 121, ratio_min = 1.0, ratio_max = 12.0, log_ratio = .true., vary_r0 = .false.
+  n_y         = 61, y_min = 0.0, y_max = 3.0
+  n_slices    = 4
+  slice_kc    = 50.0, 200.0, 50.0, 200.0
+  slice_param =  0.0,   0.0,  2.0,   2.0
+/

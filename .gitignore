@@ -1,0 +1,42 @@
+# Compiled binaries and build artifacts
+build/
+bin/
+*.o
+*.mod
+*.smod
+*.a
+*.so
+
+# Temporary binary dumps
+data/*.bin
+data/*.dat
+
+# Generated publication figures and manuscript drafts (kept strictly separate)
+figures/
+manuscript/
+*.pdf
+*.eps
+*.svg
+*.tiff
+*.tif
+*.png
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+
+# Python environments and cache
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# OS and editor temporary files
+.DS_Store
+Thumbs.db
+*.swp
+*~

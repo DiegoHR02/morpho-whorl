@@ -1,0 +1,66 @@
+! ==============================================================================
+! Sweep v2D: Elastic FvK transition (R0/(V*tau), beta_g_max) across beta_g* ~ 1.06
+! Calibrated imbricate 3:1:0.1 bud geometry with finite embryonic dome phi0=0.30.
+!   Slices 1-3: alpha = 0.0 (tetramery-centered)  at k_c = 0, 50, 200
+!   Slices 4-6: alpha = 0.5 (4 <-> 8 bud/open zone) at k_c = 0, 50, 200
+!   Slices 7-9: alpha = 2.0 (pentamery-centered)  at k_c = 0, 50, 200
+! ==============================================================================
+&phyllo_nml
+  R0            = 20.0
+  V_tau         = 6.0
+  lambda_ini    = 10.0
+  lambda_g      = 10.0
+  alpha         = 0.0
+  max_primordia = 12
+  angle_samples = 720
+  sym_break_eps = 1.0e-10
+/
+
+&shell_nml
+  a0           = 60.0
+  b0           = 20.0
+  t0           = 2.0
+  nu           = 0.3
+  kappa_x0_bar = 0.80
+  kappa_y0_bar = 1.00
+  psi0         = 0.20
+  r_core       = 8.0
+  tau_g        = 1.5
+  phi0         = 0.30
+  beta_g_max   = 0.0
+  n_axial      = 4
+/
+
+&contact_nml
+  k_contact  = 0.0
+  gamma_exp  = 3.0
+  couple_ini = .false.
+/
+
+&integ_nml
+  mode             = 'rk4'
+  steps_per_plasto = 80
+  mu_r             = 1.0
+  mu_theta         = 1.0
+  beta_mc          = 1.0e4
+  sigma_r          = 0.05
+  sigma_theta      = 0.05
+  rng_seed         = 20260315
+  deterministic_mc = .false.
+/
+
+&sweep_nml
+  sweep_type  = 'elastic_fvk'
+  out_prefix  = 'data/sweep_v2_fvk'
+  n_ratio     = 61
+  ratio_min   = 1.0
+  ratio_max   = 12.0
+  log_ratio   = .true.
+  vary_r0     = .false.
+  n_y         = 31
+  y_min       = 0.0
+  y_max       = 3.0
+  n_slices    = 9
+  slice_kc    = 0.0, 50.0, 200.0,  0.0, 50.0, 200.0,  0.0, 50.0, 200.0
+  slice_param = 0.0,  0.0,   0.0,  0.5,  0.5,   0.5,  2.0,  2.0,   2.0
+/

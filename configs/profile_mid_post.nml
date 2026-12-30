@@ -1,0 +1,15 @@
+&phyllo_nml
+  R0 = 20.0, V_tau = 2.739726, lambda_ini = 10.0, lambda_g = 10.0, alpha = 2.0
+  max_primordia = 12, angle_samples = 720, sym_break_eps = 1.0e-10
+/
+&shell_nml
+  a0 = 60.0, b0 = 20.0, t0 = 2.0, nu = 0.3
+  kappa_x0_bar = 0.80, kappa_y0_bar = 1.00, psi0 = 0.20
+  r_core = 8.0, tau_g = 1.5, phi0 = 0.30, beta_g_max = 0.90, n_axial = 4
+/
+&contact_nml
+  k_contact = 200.0, gamma_exp = 3.0, couple_ini = .false.
+/
+&integ_nml
+  mode = 'rk4', steps_per_plasto = 80, mu_r = 1.0, mu_theta = 1.0
+/
