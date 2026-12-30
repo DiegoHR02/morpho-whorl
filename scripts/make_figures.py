@@ -114,7 +114,7 @@ def panel_label(ax, text, x=-0.16, y=1.06):
 # FIGURE 1: Steric-elastic radial gating and aestivation switching
 # ==============================================================================
 def make_fig1():
-    fig, axes = plt.subplots(1, 3, figsize=(7.6, 3.05), gridspec_kw={"wspace": 0.40})
+    fig, axes = plt.subplots(1, 3, figsize=(7.6, 2.85), gridspec_kw={"wspace": 0.40})
 
     # Panel (a): Exact cross-section of Petal 2 arching over Newborn 5 (bud vs open)
     ax = axes[0]
@@ -151,16 +151,16 @@ def make_fig1():
     ax.plot(rho5, z5, color=OI["black"], lw=2.0, label="Newborn $k=5$ ($r=R_0$)")
     ax.axvline(R0, color=OI["gray"], ls=":", lw=0.9)
     ax.text(R0 - 1.5, 6.0, r"$r=R_0$", color=OI["gray"], fontsize=6.4, ha="right")
-    ax.annotate("Overhang\ncontact", xy=(25.5, 42.0), xytext=(2.0, 62.0),
-                fontsize=6.4, color=OI["vermilion"],
+    ax.annotate("Overhang\ncontact", xy=(24.5, 42.0), xytext=(1.0, 34.0),
+                fontsize=5.8, color=OI["vermilion"],
                 arrowprops=dict(arrowstyle="->", color=OI["vermilion"], lw=0.8))
     ax.set_xlim(0, 74)
     ax.set_ylim(0, 102)
     ax.set_xlabel(r"Radial coordinate $\rho$")
     ax.set_ylabel(r"Axial height $z$")
-    ax.legend(frameon=False, loc="upper center", bbox_to_anchor=(0.48, -0.24),
-              ncol=1, fontsize=6.2, handlelength=1.8, labelspacing=0.28)
-    panel_label(ax, "(a)")
+    ax.legend(frameon=False, loc="upper center", bbox_to_anchor=(0.48, -0.17),
+              ncol=1, fontsize=6.2, handlelength=1.8, labelspacing=0.25)
+    panel_label(ax, "(a)", x=-0.16, y=1.12)
 
     # Panel (b): Radial potential profiles U_tot(r) - U_tot(R0) at k=5 birth (couple_ini=T)
     ax = axes[1]
@@ -182,9 +182,9 @@ def make_fig1():
     ax.set_ylim(-0.08, 0.04)
     ax.set_xlabel(r"$r - R_0$ (at $k=5$ birth)")
     ax.set_ylabel(r"$U_{\mathrm{tot}}(r) - U_{\mathrm{tot}}(R_0)$")
-    ax.legend(frameon=False, loc="upper center", bbox_to_anchor=(0.48, -0.24),
+    ax.legend(frameon=False, loc="upper center", bbox_to_anchor=(0.48, -0.17),
               ncol=1, fontsize=6.0, handlelength=1.8, labelspacing=0.24)
-    panel_label(ax, "(b)")
+    panel_label(ax, "(b)", x=-0.16, y=1.12)
 
     # Panel (c): Exact self-consistent barrier decomposition B5 = B5_g + B5_c vs beta_g_max
     ax = axes[2]
@@ -209,9 +209,9 @@ def make_fig1():
     ax.set_ylim(-9.8, 15.2)
     ax.set_xlabel(r"Marginal growth forcing $\beta_g^{\max}$")
     ax.set_ylabel(r"Radial barrier $B_5$ ($\times 10^{-3}$)")
-    ax.legend(frameon=False, loc="upper center", bbox_to_anchor=(0.48, -0.24),
-              ncol=1, fontsize=6.0, handlelength=1.8, labelspacing=0.28)
-    panel_label(ax, "(c)")
+    ax.legend(frameon=False, loc="upper center", bbox_to_anchor=(0.48, -0.17),
+              ncol=1, fontsize=6.0, handlelength=1.8, labelspacing=0.25)
+    panel_label(ax, "(c)", x=-0.16, y=1.12)
 
     save_all(fig, "fig1_radial_gating")
 
@@ -336,7 +336,7 @@ def make_fig2():
 # FIGURE 3: FvK transition, canopy-clearance scaling law, lever-arm migration
 # ==============================================================================
 def make_fig3():
-    fig, axes = plt.subplots(1, 3, figsize=(7.6, 3.05), gridspec_kw={"wspace": 0.44})
+    fig, axes = plt.subplots(1, 3, figsize=(7.6, 2.85), gridspec_kw={"wspace": 0.44})
 
     # Panel (a): High-res elastic FvK map (alpha=2.0, kc=200, couple_ini=T) + overlays
     ax = axes[0]
@@ -381,17 +381,17 @@ def make_fig3():
     ax.scatter(rv[::2], bg_pred, s=18, facecolors="none", edgecolors=OI["yellow"],
                linewidths=1.1, zorder=5, label="Canopy law (MAE 0.054)")
     ax.axhline(1.06, color=OI["black"], ls=":", lw=0.9)
-    ax.text(1.12, 1.13, r"$\beta_g^*$", fontsize=7.4, color=OI["black"])
+    ax.text(1.80, 1.13, r"$\beta_g^*$", fontsize=7.4, color=OI["black"], ha="center")
     ax.set_xscale("log")
     ax.set_xticks([1, 2, 4, 8, 12])
     ax.get_xaxis().set_major_formatter(mpl.ticker.ScalarFormatter())
     ax.set_xlabel(r"$R_0 / (V\tau)$")
     ax.set_ylabel(r"Marginal growth $\beta_g^{\max}$")
-    ax.legend(frameon=False, loc="upper center", bbox_to_anchor=(0.48, -0.24),
-              ncol=1, fontsize=6.0, handlelength=1.8, labelspacing=0.28)
+    ax.legend(frameon=False, loc="upper center", bbox_to_anchor=(0.48, -0.17),
+              ncol=1, fontsize=6.0, handlelength=1.8, labelspacing=0.25)
     ax.spines["top"].set_visible(True)
     ax.spines["right"].set_visible(True)
-    panel_label(ax, "(a)")
+    panel_label(ax, "(a)", x=-0.16, y=1.12)
 
     # Panel (b): Linear canopy-clearance law kappa_x,2^crit vs G across k_c = 50, 100, 200, 500
     ax = axes[1]
@@ -417,9 +417,9 @@ def make_fig3():
     ax.axhline(0.0, color=OI["gray"], ls=":", lw=0.8)
     ax.set_xlabel(r"Growth index $G = V\tau / R_0$")
     ax.set_ylabel(r"Critical curvature $\bar{\kappa}_{x,2}^{\mathrm{crit}}$")
-    ax.legend(frameon=False, loc="upper center", bbox_to_anchor=(0.48, -0.24),
+    ax.legend(frameon=False, loc="upper center", bbox_to_anchor=(0.48, -0.17),
               ncol=1, fontsize=5.9, handletextpad=0.35, labelspacing=0.22)
-    panel_label(ax, "(b)")
+    panel_label(ax, "(b)", x=-0.16, y=1.12)
 
     # Panel (c): Proximal lever-arm migration u_eff(k_c) and slope c1(k_c)
     ax = axes[2]
@@ -448,9 +448,9 @@ def make_fig3():
 
     lns = ln1 + ln2
     ax.legend(lns, [l.get_label() for l in lns], frameon=False,
-              loc="upper center", bbox_to_anchor=(0.48, -0.24),
-              ncol=1, fontsize=6.0, handlelength=1.8, labelspacing=0.30)
-    panel_label(ax, "(c)")
+              loc="upper center", bbox_to_anchor=(0.48, -0.17),
+              ncol=1, fontsize=6.0, handlelength=1.8, labelspacing=0.26)
+    panel_label(ax, "(c)", x=-0.16, y=1.12)
 
     save_all(fig, "fig3_canopy_scaling")
 
@@ -500,11 +500,13 @@ def make_fig4():
         ax.errorbar(x + (idx - 1.5) * 0.15, means, yerr=sds, fmt="o", color=col,
                     ms=4.5, lw=1.2, capsize=2.5)
     ax.axhline(132.0, color=OI["black"], ls="--", lw=1.1)
-    ax.text(0.50, 136.0, r"Empirical $132^\circ$ (Lyndon)", fontsize=6.4, ha="center", color=OI["black"])
+    ax.annotate(r"Empirical $132^\circ$ (Lyndon)", xy=(0.50, 132.5), xytext=(0.50, 155.0),
+                fontsize=6.4, ha="center", color=OI["black"],
+                arrowprops=dict(arrowstyle="->", color=OI["black"], lw=0.7))
     ax.set_xticks(x)
     ax.set_xticklabels([r"$\beta_{\mathrm{MC}}=3\times 10^3$", r"$\beta_{\mathrm{MC}}=10^4$"])
     ax.set_xlim(-0.45, 1.45)
-    ax.set_ylim(45, 162)
+    ax.set_ylim(45, 168)
     ax.set_ylabel(r"Divergence $\Delta\theta_{2,3}$ (deg)")
     ax.set_title(r"$\it{Silene}$ angular canalization ($\pm$ SD)", fontsize=8.0, pad=5)
     panel_label(ax, "(b)", x=-0.14, y=1.09)
