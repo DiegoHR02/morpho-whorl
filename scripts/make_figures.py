@@ -151,9 +151,10 @@ def make_fig1():
     ax.plot(rho5, z5, color=OI["black"], lw=2.0, label="Newborn $k=5$ ($r=R_0$)")
     ax.axvline(R0, color=OI["gray"], ls=":", lw=0.9)
     ax.text(R0 - 1.5, 6.0, r"$r=R_0$", color=OI["gray"], fontsize=6.4, ha="right")
-    ax.annotate("Overhang\ncontact", xy=(24.5, 42.0), xytext=(1.0, 34.0),
-                fontsize=5.8, color=OI["vermilion"],
-                arrowprops=dict(arrowstyle="->", color=OI["vermilion"], lw=0.8))
+    ax.annotate("Overhang\ncontact", xy=(25.0, 47.0), xytext=(38.0, 82.0),
+                fontsize=6.0, color=OI["vermilion"], ha="center",
+                arrowprops=dict(arrowstyle="->", color=OI["vermilion"], lw=0.8,
+                                connectionstyle="arc3,rad=-0.12"))
     ax.set_xlim(0, 74)
     ax.set_ylim(0, 102)
     ax.set_xlabel(r"Radial coordinate $\rho$")
