@@ -1,5 +1,9 @@
 # morpho-whorl
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25775293.svg)](https://doi.org/10.5281/zenodo.25775293)
+
+**DOI:** https://doi.org/10.5281/zenodo.25775293
+
 **Coupled Fortran 2023 + OpenMP simulation engine for floral organogenesis, 3D morphoelastic petal buckling, and steric-elastic whorl canalization.**
 
 `morpho-whorl` couples two previously separate scales of floral morphogenesis:

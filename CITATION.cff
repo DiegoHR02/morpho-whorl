@@ -8,6 +8,7 @@ authors:
     affiliation: "Facultad de Medicina, Universidad Autónoma de Yucatán, Mérida, México"
     orcid: "https://orcid.org/0009-0007-3647-2471"
 repository-code: "https://github.com/DiegoHR02/morpho-whorl"
+doi: "10.5281/zenodo.25775293"
 license: MIT
 version: "1.0.0"
 date-released: "2026-12-29"
